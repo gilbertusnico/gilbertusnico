@@ -628,6 +628,11 @@
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .14em .22em; margin: -.08em -.14em -.22em; }
     /* Masks only matter while text rises; once settled nothing may be clipped */
     .wm.settled, .hero h1.settled .line { overflow: visible; }
+    /* Blur reveal: letters/words come out of a haze */
+    .wd { white-space: nowrap; }
+    .bl { display: inline-block; }
+    .m .skill .split { opacity: 1; }
+    .m .skill .split .bl { opacity: 0; }
     /* Hero name from dots */
     .hero { position: relative; }
     .name-dots { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; }
@@ -637,7 +642,7 @@
     .m .hero h1 .ch { transform: translateY(110%); }
     .m .wi { transform: translateY(110%); }
     .m .rv { transition: none; }
-    .m .skill, .m .tag,
+    .m .skill .mono, .m .skill h3, .m .skill p, .m .tag,
     .m .entry .period, .m .entry h3, .m .entry .org, .m .entry .area, .m .entry li { opacity: 0; }
     .hero h1 .line { will-change: transform; }
 
@@ -1293,11 +1298,51 @@
         animate('.profile-aside sup', { opacity: [0, 1], scale: [0.4, 1] }, { type: 'spring', stiffness: 260, damping: 14, delay: 1.1 });
       });
 
-      /* 6 — Competencies and tags arrive in sequence */
-      inView('.skills', function (el) {
-        animate(el.querySelectorAll('.skill'), { opacity: [0, 1], y: [20, 0] },
-          { duration: 0.9, ease: EASE, delay: stagger(0.1, { startDelay: 0.2 }) });
-      }, { amount: 0.2 });
+      /* 6 — Competencies: each title condenses letter by letter out of a blur,
+         then its line follows word by word, more softly */
+      function blurSplit(el, byChar) {
+        var parts = [];
+        (function walk(node) {
+          Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+            if (c.nodeType === 1) { walk(c); return; }
+            if (c.nodeType !== 3) return;
+            var frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (w) {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+              if (byChar) {
+                var wd = document.createElement('span'); wd.className = 'wd';   // keep words whole when lines wrap
+                w.split('').forEach(function (ch) {
+                  var s = document.createElement('span'); s.className = 'bl'; s.textContent = ch;
+                  wd.appendChild(s); parts.push(s);
+                });
+                frag.appendChild(wd);
+              } else {
+                var s = document.createElement('span'); s.className = 'bl'; s.textContent = w;
+                frag.appendChild(s); parts.push(s);
+              }
+            });
+            node.replaceChild(frag, c);
+          });
+        })(el);
+        el.classList.add('split');
+        return parts;
+      }
+      var twoCols = window.matchMedia('(min-width: 861px)').matches;
+      document.querySelectorAll('.skill').forEach(function (card, i) {
+        var label = card.querySelector('.mono');
+        var chars = blurSplit(card.querySelector('h3'), true);
+        var words = blurSplit(card.querySelector('p'), false);
+        var lag = twoCols ? (i % 2) * 0.18 : 0;   // right-hand card follows its neighbour
+        inView(card, function () {
+          animate(label, { opacity: [0, 1] }, { duration: 0.6, delay: lag });
+          animate(chars, { opacity: [0, 1], filter: ['blur(10px)', 'blur(0px)'], y: [10, 0] },
+            { duration: 0.7, ease: 'easeOut', delay: stagger(0.03, { startDelay: lag + 0.05 }) });
+          animate(words, { opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'], y: [6, 0] },
+            { duration: 0.6, ease: 'easeOut', delay: stagger(0.035, { startDelay: lag + 0.35 }) })
+            .then(function () { chars.concat(words).forEach(function (s) { s.style.filter = ''; }); });
+        }, { amount: 0.5 });
+      });
       inView('.tags', function (el) {
         animate(el.querySelectorAll('.tag'), { opacity: [0, 1], scale: [0.85, 1] },
           { type: 'spring', stiffness: 380, damping: 22, delay: stagger(0.05) });
