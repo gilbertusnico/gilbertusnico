@@ -288,7 +288,8 @@
     .bar-right { display: flex; align-items: center; gap: 1.25rem; }
     .resume-link { color: var(--ink-2); border-bottom: 1px solid var(--rule-strong); padding-bottom: 1px; transition: color .25s ease, border-color .25s ease; }
     .resume-link:hover { color: var(--accent); border-color: var(--accent); }
-    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); white-space: nowrap; }
+    .status-short { display: none; }
     .pip {
       width: 7px; height: 7px; border-radius: 50%; background: #2F9E44; position: relative;
     }
@@ -701,7 +702,8 @@
       .contact-meta > div { grid-column: 1 / -1 !important; margin-bottom: 1.5rem; }
     }
     @media (max-width: 520px) {
-      .status span { display: none; }
+      .status .status-long { display: none; }
+      .status .status-short { display: inline; }
       .hero-kicker span:last-child { display: none; }
       .strip > div { padding-right: .75rem; margin-right: .75rem; }
       .strip strong { font-size: 14px; }
@@ -729,7 +731,7 @@
       </nav>
       <div class="bar-right">
         <a class="resume-link mono" href="Gilbertus-Nico-Resume.pdf" download="Gilbertus-Nico-Resume.pdf">Resume ↓</a>
-        <span class="status mono"><i class="pip"></i><span>Open to opportunities</span></span>
+        <span class="status mono"><i class="pip" aria-hidden="true"></i><span class="status-long">Open to opportunities</span><span class="status-short">Available</span></span>
         <button class="toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
       </div>
     </div>
