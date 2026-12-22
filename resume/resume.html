@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Gilbertus Nico — Resume</title>
+<!-- Source of Gilbertus-Nico-Resume.pdf. Build with: node resume/build.cjs (see that file). -->
+<style>
+  @page { size: A4; margin: 12mm 14mm 10mm; }
+  :root {
+    --ink: #15171A; --ink-2: #4A4D52; --ink-3: #8A8B8C;
+    --rule: rgba(21,23,26,.16); --rule-strong: #15171A; --accent: #C2410C;
+    --f-display: 'Instrument Serif', 'Times New Roman', serif;
+    --f-body: 'Instrument Sans', Arial, sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: var(--f-body); font-size: 8.5pt; line-height: 1.42;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: var(--f-mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8mm;
+    padding-bottom: 4mm; border-bottom: 1.2pt solid var(--rule-strong); }
+  h1 { font-family: var(--f-display); font-weight: 400; font-size: 36pt; line-height: .9; letter-spacing: -.035em; }
+  h1 em { color: var(--accent); }
+  .role { font-family: var(--f-display); font-size: 14pt; line-height: 1.15; margin-top: 2.5mm; }
+  .contact { text-align: right; color: var(--ink-2); font-size: 8.2pt; line-height: 1.6; }
+  .mark { width: 10mm; height: 10mm; margin-left: auto; margin-bottom: 2.5mm; display: block; }
+
+  section { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; padding: 3.6mm 0; border-bottom: .6pt solid var(--rule); break-inside: auto; }
+  section:last-of-type { border-bottom: 0; }
+  section > .label { color: var(--accent); padding-top: 1.2mm; break-after: avoid; }
+  .summary { font-family: var(--f-display); font-size: 11pt; line-height: 1.28; letter-spacing: -.005em; }
+
+  /* Experience: grouped by company, as on the site */
+  .company { break-inside: avoid; }
+  .company + .company { margin-top: 2.6mm; }
+  .co { display: flex; align-items: center; gap: 3mm; color: var(--ink-3); margin-bottom: 1.6mm; break-after: avoid; }
+  .co::after { content: ''; flex: 1; height: .6pt; background: var(--rule); }
+  .job { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; padding: 0 0 2mm; break-inside: avoid; }
+  .job + .job { padding-top: 2mm; border-top: .6pt solid var(--rule); }
+  .job h3 { font-family: var(--f-display); font-weight: 400; font-size: 12pt; line-height: 1.1; letter-spacing: -.01em; }
+  .job .title { display: flex; align-items: baseline; gap: 3mm; flex-wrap: wrap; }
+  .job .area { color: var(--accent); }
+  .job .when { text-align: right; color: var(--ink-2); white-space: nowrap; padding-top: 1mm; }
+  .job .when b { color: var(--ink); font-weight: 500; display: block; }
+  .job ul { grid-column: 1 / -1; list-style: none; margin-top: .9mm; color: var(--ink-2); }
+  .job li { position: relative; padding-left: 4mm; }
+  .job li::before { content: '—'; position: absolute; left: 0; color: var(--ink-3); }
+
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm 4.5mm; }
+  .skills > div { break-inside: avoid; }
+  .skills h3 { font-family: var(--f-display); font-weight: 400; font-size: 10.5pt; line-height: 1.15; }
+  .skills p { color: var(--ink-2); font-size: 7.6pt; line-height: 1.38; }
+  .tags { margin-top: 2.5mm; color: var(--ink-2); font-size: 8.2pt; }
+
+  .edu { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; break-inside: avoid; }
+  .edu h3 { font-family: var(--f-display); font-weight: 400; font-size: 12pt; line-height: 1.1; }
+  .edu p { color: var(--ink-2); }
+  .edu .when { color: var(--ink-2); padding-top: 1mm; }
+  .edu .when b { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Gilbertus <em>Nico</em>.</h1>
+      <p class="role">Project Manager · Banking &amp; Fintech</p>
+    </div>
+    <div class="contact">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><!--MARK--></svg>
+      <a href="mailto:nicoanjaru@gmail.com">nicoanjaru@gmail.com</a><br>
+      <a href="tel:+6285697698001">+62 856 9769 8001</a><br>
+      <a href="https://www.linkedin.com/in/gilbertusnico/">linkedin.com/in/gilbertusnico</a><br>
+      <a href="https://gilbertusnico.vercel.app/">gilbertusnico.vercel.app</a>
+    </div>
+  </header>
+
+  <section>
+    <span class="label mono">Profile</span>
+    <p class="summary">Project Manager with over six years of experience overseeing complex loan system projects — including mortgages, credit card onboarding and P2P lending at PT Bank Danamon Indonesia. Core strengths in project planning, issue resolution and delivering results within tight deadlines, aligning solutions with organizational goals.</p>
+  </section>
+
+  <section>
+    <span class="label mono">Experience</span>
+    <div>
+      <div class="company">
+        <p class="co mono">PT Bank Danamon Indonesia, Tbk. · 2023 — Present</p>
+        <div class="job">
+          <div class="title"><h3>Project Manager</h3><span class="mono area">Loan systems</span></div>
+          <p class="when mono"><b>Jan 2023 — Present</b></p>
+          <ul>
+            <li>Manage several projects related to loan systems, such as mortgage, credit card onboarding, and P2P lending.</li>
+            <li>Adapt project plans to meet changing targets and operational needs.</li>
+            <li>Ensure projects stay on track and meet deadlines.</li>
+            <li>Collaborate with teams to identify and resolve issues efficiently.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="company">
+        <p class="co mono">LOGIQUE (PT. Logika Sarana Teknologi) · 2017 — 2022 · 3 roles</p>
+        <div class="job">
+          <div class="title"><h3>Vice Lead of Project Manager</h3><span class="mono area">Management &amp; reporting</span></div>
+          <p class="when mono"><b>Jun 2021 — Dec 2022</b></p>
+          <ul>
+            <li>Regularly report on project budgets, progress, and technical issues to managers.</li>
+            <li>Monitor team and project performance to address delays or errors promptly.</li>
+            <li>Keep stakeholders informed with regular project status updates.</li>
+            <li>Prepare detailed reports using Microsoft Excel for daily, weekly, and monthly tracking.</li>
+            <li>Organize team-building activities to strengthen collaboration and relationships.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="title"><h3>Senior Project Manager</h3><span class="mono area">Project oversight</span></div>
+          <p class="when mono"><b>Jan 2020 — Jun 2021</b></p>
+          <ul>
+            <li>Coordinate with team members to set and achieve project goals.</li>
+            <li>Ensure alignment across the team to deliver successful outcomes.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="title"><h3>Senior Front-End Developer</h3><span class="mono area">E-commerce &amp; sites</span></div>
+          <p class="when mono"><b>Sep 2017 — Dec 2019</b></p>
+          <ul>
+            <li>Managed e-commerce and microsite projects, overseeing end-to-end project delivery.</li>
+            <li>Ensured timely completion and meeting client expectations.</li>
+            <li>Optimized workflows and coordinated cross-functional teams.</li>
+            <li>Delivered high-quality, user-centric digital solutions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="company">
+        <p class="co mono">AsiaQuest Indonesia (PT. AQ Business Consulting Indonesia) · 2015 — 2017</p>
+        <div class="job">
+          <div class="title"><h3>Front-End Developer</h3><span class="mono area">Engineering</span></div>
+          <p class="when mono"><b>Apr 2015 — Sep 2017</b></p>
+          <ul>
+            <li>Started as a Junior Front-End Developer and promoted to Senior Front-End Developer within two years.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="label mono">Competencies</span>
+    <div>
+      <div class="skills">
+        <div><h3>Timeline management</h3><p>Every milestone reached with active blocker tracking and early risk mitigation.</p></div>
+        <div><h3>Strategic communication</h3><p>Bridging requirements between business directors, operational teams and product engineering.</p></div>
+        <div><h3>Operational excellence</h3><p>Oversight of operational systems, optimized project workflows and efficient use of resources.</p></div>
+        <div><h3>Budget control</h3><p>Regular reporting on budgets, progress and technical issues — keeping scope and spend aligned.</p></div>
+      </div>
+      <p class="tags">Agile / Scrum · Issue resolution · Timeline management · Team collaboration · Stakeholder reporting</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="label mono">Education</span>
+    <div class="edu">
+      <div><h3>President University</h3><p>Bachelor of Science in Information Technology · Major: IT</p></div>
+      <p class="when mono"><b>Oct 2011 — Jun 2015</b></p>
+    </div>
+  </section>
+</body>
+</html>
