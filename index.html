@@ -331,17 +331,25 @@
       position: relative; background: #FBFAF6; padding: 10px;
       box-shadow: 0 1px 2px rgba(21, 23, 26, .08), 0 22px 44px -20px rgba(21, 23, 26, .38);
       transform: rotate(2deg); transition: transform .8s var(--ease);
+      transform-style: preserve-3d;
     }
     .portrait-frame::before {
       content: ''; position: absolute; inset: 0; z-index: -1;
-      border: 1px solid var(--accent); transform: translate(-12px, 12px);
+      border: 1px solid var(--accent); transform: translate3d(-12px, 12px, -40px);   /* sits deeper, so tilting shows depth */
       transition: transform .8s var(--ease);
     }
+    /* light catching the print, follows the cursor */
+    .portrait-glare {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 42%);
+      transition: opacity .4s ease;
+    }
+    .portrait-frame.tilting .portrait-glare { opacity: 1; }
     .portrait picture { display: block; overflow: hidden; }
     .portrait img { display: block; width: 100%; height: auto; filter: saturate(.94) contrast(1.02); }
     .portrait figcaption { color: var(--ink-3); margin-top: 16px; display: flex; justify-content: flex-end; white-space: nowrap; }  /* one line; extra width spills left, into the open space */
-    .portrait:hover .portrait-frame { transform: rotate(0deg); }
-    .portrait:hover .portrait-frame::before { transform: translate(-6px, 6px); }
+    html:not(.m) .portrait:hover .portrait-frame { transform: rotate(0deg); }   /* without Motion: simple straighten */
+    .m .portrait-frame { transition: none; }                                     /* Motion drives the tilt */
     [data-theme="dark"] .portrait-frame { box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .7); }
     /* Motion: the matte appears, then the photo develops upward inside it */
     .m .portrait-frame, .m .portrait figcaption { opacity: 0; }
@@ -795,6 +803,7 @@
             <img src="assets/portrait-800.jpg" srcset="assets/portrait-480.jpg 480w, assets/portrait-800.jpg 800w" sizes="(max-width: 359px) 60vw, (max-width: 860px) 36vw, 21vw"
                  width="800" height="1000" alt="Portrait of Gilbertus Nico" fetchpriority="high" decoding="async">
           </picture>
+          <span class="portrait-glare" aria-hidden="true"></span>
         </div>
         <figcaption class="mono">Fig. 01 — Gilbertus Nico</figcaption>
       </figure>
@@ -1326,6 +1335,29 @@
           .then(function () { pPic.style.clipPath = 'none'; });
         animate(portrait.querySelector('img'), { scale: [1.18, 1] }, { duration: 1.9, ease: EASE, delay: 0.95 });
         animate(portrait.querySelector('figcaption'), { opacity: [0, 1], y: [8, 0] }, { duration: 0.8, ease: EASE, delay: 1.9 });
+
+        /* Tilt card: the print leans toward the cursor, a glare follows it, and the
+           accent rule behind shifts further, for depth. Springs back to its 2° rest. */
+        animate(pFrame, { rotate: 2, transformPerspective: 900 }, { duration: 0 });
+        if (finePointer) {
+          var glare = pFrame.querySelector('.portrait-glare');
+          var tilt = { type: 'spring', stiffness: 200, damping: 18, mass: 0.6 };
+          pFrame.addEventListener('pointerenter', function () {
+            pFrame.classList.add('tilting');
+            animate(pFrame, { rotate: 0, scale: 1.02 }, tilt);
+          });
+          pFrame.addEventListener('pointermove', function (e) {
+            var r = pFrame.getBoundingClientRect();
+            var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+            animate(pFrame, { rotateY: nx * 20, rotateX: -ny * 20 }, tilt);
+            glare.style.setProperty('--gx', ((nx + 0.5) * 100).toFixed(1) + '%');
+            glare.style.setProperty('--gy', ((ny + 0.5) * 100).toFixed(1) + '%');
+          });
+          pFrame.addEventListener('pointerleave', function () {
+            pFrame.classList.remove('tilting');
+            animate(pFrame, { rotateX: 0, rotateY: 0, rotate: 2, scale: 1 }, tilt);
+          });
+        }
       }
 
       /* 2 — Hero exit: the two name lines drift apart as you scroll away */
