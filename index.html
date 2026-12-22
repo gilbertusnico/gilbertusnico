@@ -539,7 +539,10 @@
       color: var(--ink-3);
       padding: 2.5rem 0 0;
     }
-    .group-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+    .group-label::after { content: ''; flex: 1; min-width: 2rem; height: 1px; background: var(--rule); }
+    .group-label > span { min-width: 0; }
+    .group-label .nw { white-space: nowrap; }
+    .ledger-head + .group-label { padding-top: 1.75rem; }
 
     /* ---------- Education ---------- */
     .edu {
@@ -681,6 +684,8 @@
     @media (max-width: 860px) {
       .bar nav { display: none; }
       .rail { display: none; }
+      .group-label { display: block; padding-bottom: .75rem; border-bottom: 1px solid var(--rule); }
+      .group-label::after { display: none; }
       .strip { grid-template-columns: repeat(2, 1fr); }
       .strip > div:nth-child(2) { border-right: 0; margin-right: 0; }
       .strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
@@ -849,11 +854,13 @@
         <span>Period</span><span>Role</span><span>Scope</span><span>No.</span>
       </div>
 
+      <div class="group-label mono rv"><span>PT Bank Danamon Indonesia, Tbk. · <span class="nw">2023 — Present</span></span></div>
+
       <article class="entry">
         <div class="period mono"><b class="now"><time datetime="2023-01">Jan 2023</time> — Present</b>Current</div>
         <div>
           <h3>Project Manager</h3>
-          <p class="org">PT Bank Danamon Indonesia, Tbk.</p>
+          <p class="org">Bank Danamon</p>
         </div>
         <div>
           <span class="area mono">Loan systems</span>
@@ -867,7 +874,7 @@
         <span class="idx mono">05</span>
       </article>
 
-      <div class="group-label mono rv">LOGIQUE (PT. Logika Sarana Teknologi) · 2017 — 2022</div>
+      <div class="group-label mono rv"><span>LOGIQUE (PT. Logika Sarana Teknologi) · <span class="nw">2017 — 2022</span> · <span class="nw">3 roles</span></span></div>
 
       <article class="entry">
         <div class="period mono"><b><time datetime="2021-06">Jun 2021</time> — <time datetime="2022-12">Dec 2022</time></b>1 yr 7 mo</div>
@@ -922,13 +929,13 @@
         <span class="idx mono">02</span>
       </article>
 
-      <div class="group-label mono rv">Where it started</div>
+      <div class="group-label mono rv"><span>AsiaQuest Indonesia (PT. AQ Business Consulting Indonesia) · <span class="nw">2015 — 2017</span></span></div>
 
       <article class="entry">
         <div class="period mono"><b><time datetime="2015-04">Apr 2015</time> — <time datetime="2017-09">Sep 2017</time></b>2 yr 6 mo</div>
         <div>
           <h3>Front-End Developer</h3>
-          <p class="org">AsiaQuest Indonesia (PT. AQ Business Consulting Indonesia)</p>
+          <p class="org">AsiaQuest</p>
         </div>
         <div>
           <span class="area mono">Engineering</span>
