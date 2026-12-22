@@ -321,39 +321,36 @@
       padding-top: 64px;
       overflow-x: clip;
     }
-    /* Portrait: a print on a matte, tilted slightly, with an accent rule offset behind it */
+    /* Portrait: a cut-out that sits straight on the page, fading out at the waist,
+       with a thin accent ring behind the head (the full stop of the logo, grown up) */
     .hero h1 { grid-row: 2; }
     .portrait {
-      grid-column: 9 / -1; grid-row: 2; justify-self: end; align-self: center;
-      width: min(100%, 21vw); margin: 0; position: relative; z-index: 1;
+      grid-column: 9 / -1; grid-row: 2; justify-self: end; align-self: end;
+      width: min(100%, 19vw); margin: 0; position: relative; z-index: 1;
     }
-    .portrait-frame {
-      position: relative; background: #FBFAF6; padding: 10px;
-      box-shadow: 0 1px 2px rgba(21, 23, 26, .08), 0 22px 44px -20px rgba(21, 23, 26, .38);
-      transform: rotate(2deg); transition: transform .8s var(--ease);
-      transform-style: preserve-3d;
+    .portrait-ring {
+      position: absolute; left: 8%; top: -2%; width: 84%; aspect-ratio: 1;
+      border: 1px solid var(--accent); border-radius: 50%; z-index: 0;
     }
-    .portrait-frame::before {
-      content: ''; position: absolute; inset: 0; z-index: -1;
-      border: 1px solid var(--accent); transform: translate3d(-12px, 12px, -40px);   /* sits deeper, so tilting shows depth */
-      transition: transform .8s var(--ease);
+    .portrait-ring::after {          /* a small satellite dot on the ring */
+      content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); right: 9%; top: 13%;
     }
-    /* light catching the print, follows the cursor */
-    .portrait-glare {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 42%);
-      transition: opacity .4s ease;
+    .portrait-cut {
+      display: block; width: 100%; height: auto; position: relative; z-index: 1;
+      -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
+              mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
+      /* a hairline edge keeps the white shirt apart from the cream page. (A soft, wide
+         shadow is avoided: the bottom fade mask clips it into a visible box.) */
+      filter: drop-shadow(0 0 .5px rgba(21, 23, 26, .35));
     }
-    .portrait-frame.tilting .portrait-glare { opacity: 1; }
-    .portrait picture { display: block; overflow: hidden; }
-    .portrait img { display: block; width: 100%; height: auto; filter: saturate(.94) contrast(1.02); }
-    .portrait figcaption { color: var(--ink-3); margin-top: 16px; display: flex; justify-content: flex-end; white-space: nowrap; }  /* one line; extra width spills left, into the open space */
-    html:not(.m) .portrait:hover .portrait-frame { transform: rotate(0deg); }   /* without Motion: simple straighten */
-    .m .portrait-frame { transition: none; }                                     /* Motion drives the tilt */
-    [data-theme="dark"] .portrait-frame { box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .7); }
-    /* Motion: the matte appears, then the photo develops upward inside it */
-    .m .portrait-frame, .m .portrait figcaption { opacity: 0; }
-    .m .portrait picture { clip-path: inset(100% 0 0 0); }
+    [data-theme="dark"] .portrait-cut { filter: none; }
+    .portrait figcaption {
+      position: relative; z-index: 2; color: var(--ink-3); margin-top: -1.25rem;
+      display: flex; justify-content: flex-end; white-space: nowrap;   /* one line; extra width spills left */
+    }
+    /* Motion: ring draws open, then the portrait rises into place */
+    .m .portrait-ring, .m .portrait-cut, .m .portrait figcaption { opacity: 0; }
 
     .hero-main {
       display: grid;
@@ -718,9 +715,9 @@
     @media (max-width: 860px) {
       .bar nav { display: none; }
       .rail { display: none; }
-      .portrait { grid-column: 1 / -1; grid-row: 2; align-self: start; width: min(36vw, 200px); margin-top: .25rem; }
-      .portrait-frame { padding: 6px; }
-      .portrait figcaption { margin-top: 12px; font-size: 9px; }
+      .portrait { grid-column: 1 / -1; grid-row: 2; align-self: start; width: min(32vw, 180px); margin-top: .25rem; }
+      .portrait-ring::after { width: 6px; height: 6px; }
+      .portrait figcaption { margin-top: -.5rem; font-size: 9px; }
       .group-label { display: block; padding-bottom: .75rem; border-bottom: 1px solid var(--rule); }
       .group-label::after { display: none; }
       .strip { grid-template-columns: repeat(2, 1fr); }
@@ -744,7 +741,7 @@
       .contact-meta > div { grid-column: 1 / -1 !important; margin-bottom: 1.5rem; }
     }
     @media (max-width: 359px) {
-      .portrait { grid-row: auto; width: min(60vw, 220px); margin-top: 1.5rem; }
+      .portrait { grid-row: auto; width: min(56vw, 200px); margin-top: 1.5rem; }
     }
     @media (max-width: 520px) {
       .status .status-long { display: none; }
@@ -797,14 +794,11 @@
       </h1>
 
       <figure class="portrait">
-        <div class="portrait-frame">
-          <picture>
-            <source type="image/webp" srcset="assets/portrait-480.webp 480w, assets/portrait-800.webp 800w" sizes="(max-width: 359px) 60vw, (max-width: 860px) 36vw, 21vw">
-            <img src="assets/portrait-800.jpg" srcset="assets/portrait-480.jpg 480w, assets/portrait-800.jpg 800w" sizes="(max-width: 359px) 60vw, (max-width: 860px) 36vw, 21vw"
-                 width="800" height="1000" alt="Portrait of Gilbertus Nico" fetchpriority="high" decoding="async">
-          </picture>
-          <span class="portrait-glare" aria-hidden="true"></span>
-        </div>
+        <span class="portrait-ring" aria-hidden="true"></span>
+        <img class="portrait-cut" src="assets/portrait-cut-760.webp"
+             srcset="assets/portrait-cut-440.webp 440w, assets/portrait-cut-760.webp 760w"
+             sizes="(max-width: 359px) 56vw, (max-width: 860px) 32vw, 19vw"
+             width="760" height="1250" alt="Portrait of Gilbertus Nico" fetchpriority="high" decoding="async">
         <figcaption class="mono">Fig. 01 — Gilbertus Nico</figcaption>
       </figure>
 
@@ -1325,37 +1319,24 @@
           { type: 'spring', stiffness: 420, damping: 13, mass: 0.7, delay: 1.45 });
       }
 
-      /* 1c — Portrait: matte fades in, then the photo develops upward and settles */
+      /* 1c — Portrait: the ring draws open, the cut-out rises into place, then the
+         caption. On mouse devices the person and the ring drift in opposite directions
+         with the cursor, so the hero reads as layers with depth. */
       var portrait = document.querySelector('.portrait');
       if (portrait) {
-        var pFrame = portrait.querySelector('.portrait-frame');
-        var pPic = portrait.querySelector('picture');
-        animate(pFrame, { opacity: [0, 1] }, { duration: 0.8, ease: 'easeOut', delay: 0.6 });
-        animate(pPic, { clipPath: ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)'] }, { duration: 1.3, ease: EASE, delay: 0.95 })
-          .then(function () { pPic.style.clipPath = 'none'; });
-        animate(portrait.querySelector('img'), { scale: [1.18, 1] }, { duration: 1.9, ease: EASE, delay: 0.95 });
+        var pRing = portrait.querySelector('.portrait-ring');
+        var pCut = portrait.querySelector('.portrait-cut');
+        animate(pRing, { opacity: [0, 1], scale: [0.6, 1] }, { duration: 1.3, ease: EASE, delay: 0.6 });
+        var risen = animate(pCut, { opacity: [0, 1], y: [48, 0] }, { duration: 1.4, ease: EASE, delay: 0.85 });
         animate(portrait.querySelector('figcaption'), { opacity: [0, 1], y: [8, 0] }, { duration: 0.8, ease: EASE, delay: 1.9 });
-
-        /* Tilt card: the print leans toward the cursor, a glare follows it, and the
-           accent rule behind shifts further, for depth. Springs back to its 2° rest. */
-        animate(pFrame, { rotate: 2, transformPerspective: 900 }, { duration: 0 });
         if (finePointer) {
-          var glare = pFrame.querySelector('.portrait-glare');
-          var tilt = { type: 'spring', stiffness: 200, damping: 18, mass: 0.6 };
-          pFrame.addEventListener('pointerenter', function () {
-            pFrame.classList.add('tilting');
-            animate(pFrame, { rotate: 0, scale: 1.02 }, tilt);
-          });
-          pFrame.addEventListener('pointermove', function (e) {
-            var r = pFrame.getBoundingClientRect();
-            var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-            animate(pFrame, { rotateY: nx * 20, rotateX: -ny * 20 }, tilt);
-            glare.style.setProperty('--gx', ((nx + 0.5) * 100).toFixed(1) + '%');
-            glare.style.setProperty('--gy', ((ny + 0.5) * 100).toFixed(1) + '%');
-          });
-          pFrame.addEventListener('pointerleave', function () {
-            pFrame.classList.remove('tilting');
-            animate(pFrame, { rotateX: 0, rotateY: 0, rotate: 2, scale: 1 }, tilt);
+          var drift = { type: 'spring', stiffness: 120, damping: 20, mass: 0.8 };
+          risen.then(function () {
+            document.querySelector('.hero').addEventListener('pointermove', function (e) {
+              var nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+              animate(pCut, { x: nx * 16, y: ny * 10 }, drift);
+              animate(pRing, { x: -nx * 26, y: -ny * 18 }, drift);
+            });
           });
         }
       }
