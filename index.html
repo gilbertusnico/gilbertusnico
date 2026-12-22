@@ -68,7 +68,7 @@
         "givenName": "Gilbertus",
         "familyName": "Nico",
         "url": "https://gilbertusnico.vercel.app/",
-        "image": "https://gilbertusnico.vercel.app/og-image.png",
+        "image": "https://gilbertusnico.vercel.app/assets/portrait-800.jpg",
         "jobTitle": "Project Manager",
         "description": "Gilbertus Nico is a Project Manager at PT Bank Danamon Indonesia, Tbk. with over six years of project management experience, specializing in loan system projects including mortgages, credit card onboarding and P2P lending.",
         "email": "mailto:nicoanjaru@gmail.com",
@@ -321,6 +321,37 @@
       padding-top: 64px;
       overflow-x: clip;
     }
+    /* Portrait: a cut-out that sits straight on the page, fading out at the waist,
+       with a thin accent ring behind the head (the full stop of the logo, grown up) */
+    .hero h1 { grid-row: 2; }
+    .portrait {
+      grid-column: 9 / -1; grid-row: 2; justify-self: end; align-self: end;
+      width: min(100%, 19vw); margin: 0; position: relative; z-index: 1;
+    }
+    .portrait-ring {
+      position: absolute; left: 8%; top: -2%; width: 84%; aspect-ratio: 1;
+      border: 1px solid var(--accent); border-radius: 50%; z-index: 0;
+    }
+    .portrait-ring::after {          /* a small satellite dot on the ring */
+      content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); right: 9%; top: 13%;
+    }
+    .portrait-cut {
+      display: block; width: 100%; height: auto; position: relative; z-index: 1;
+      -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
+              mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
+      /* a hairline edge keeps the white shirt apart from the cream page. (A soft, wide
+         shadow is avoided: the bottom fade mask clips it into a visible box.) */
+      filter: drop-shadow(0 0 .5px rgba(21, 23, 26, .35));
+    }
+    [data-theme="dark"] .portrait-cut { filter: none; }
+    .portrait figcaption {
+      position: relative; z-index: 2; color: var(--ink-3); margin-top: -1.25rem;
+      display: flex; justify-content: flex-end; white-space: nowrap;   /* one line; extra width spills left */
+    }
+    /* Motion: ring draws open, then the portrait rises into place */
+    .m .portrait-ring, .m .portrait-cut, .m .portrait figcaption { opacity: 0; }
+
     .hero-main {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -684,6 +715,9 @@
     @media (max-width: 860px) {
       .bar nav { display: none; }
       .rail { display: none; }
+      .portrait { grid-column: 1 / -1; grid-row: 2; align-self: start; width: min(32vw, 180px); margin-top: .25rem; }
+      .portrait-ring::after { width: 6px; height: 6px; }
+      .portrait figcaption { margin-top: -.5rem; font-size: 9px; }
       .group-label { display: block; padding-bottom: .75rem; border-bottom: 1px solid var(--rule); }
       .group-label::after { display: none; }
       .strip { grid-template-columns: repeat(2, 1fr); }
@@ -705,6 +739,9 @@
       .edu .period, .edu h3, .edu .deg { grid-column: 1 / -1; }
       .edu h3 { margin: .75rem 0 1.25rem; }
       .contact-meta > div { grid-column: 1 / -1 !important; margin-bottom: 1.5rem; }
+    }
+    @media (max-width: 359px) {
+      .portrait { grid-row: auto; width: min(56vw, 200px); margin-top: 1.5rem; }
     }
     @media (max-width: 520px) {
       .status .status-long { display: none; }
@@ -755,6 +792,15 @@
         <span class="line"><span>Gilbertus</span></span>
         <span class="line"><span><em>Nico</em>.</span></span>
       </h1>
+
+      <figure class="portrait">
+        <span class="portrait-ring" aria-hidden="true"></span>
+        <img class="portrait-cut" src="assets/portrait-cut-760.webp"
+             srcset="assets/portrait-cut-440.webp 440w, assets/portrait-cut-760.webp 760w"
+             sizes="(max-width: 359px) 56vw, (max-width: 860px) 32vw, 19vw"
+             width="760" height="1250" alt="Portrait of Gilbertus Nico" fetchpriority="high" decoding="async">
+        <figcaption class="mono">Fig. 01 — Gilbertus Nico</figcaption>
+      </figure>
 
       <div class="hero-sub">
         <p class="hero-role fade-in" style="--d:.55s">
@@ -1273,6 +1319,28 @@
           { type: 'spring', stiffness: 420, damping: 13, mass: 0.7, delay: 1.45 });
       }
 
+      /* 1c — Portrait: the ring draws open, the cut-out rises into place, then the
+         caption. On mouse devices the person and the ring drift in opposite directions
+         with the cursor, so the hero reads as layers with depth. */
+      var portrait = document.querySelector('.portrait');
+      if (portrait) {
+        var pRing = portrait.querySelector('.portrait-ring');
+        var pCut = portrait.querySelector('.portrait-cut');
+        animate(pRing, { opacity: [0, 1], scale: [0.6, 1] }, { duration: 1.3, ease: EASE, delay: 0.6 });
+        var risen = animate(pCut, { opacity: [0, 1], y: [48, 0] }, { duration: 1.4, ease: EASE, delay: 0.85 });
+        animate(portrait.querySelector('figcaption'), { opacity: [0, 1], y: [8, 0] }, { duration: 0.8, ease: EASE, delay: 1.9 });
+        if (finePointer) {
+          var drift = { type: 'spring', stiffness: 120, damping: 20, mass: 0.8 };
+          risen.then(function () {
+            document.querySelector('.hero').addEventListener('pointermove', function (e) {
+              var nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+              animate(pCut, { x: nx * 16, y: ny * 10 }, drift);
+              animate(pRing, { x: -nx * 26, y: -ny * 18 }, drift);
+            });
+          });
+        }
+      }
+
       /* 2 — Hero exit: the two name lines drift apart as you scroll away */
       var hero = document.querySelector('.hero');
       var lines = hero.querySelectorAll('h1 .line');
@@ -1281,6 +1349,7 @@
         lines[0].style.transform = 'translateX(' + (-p * 9) + 'vw)';
         lines[1].style.transform = 'translateX(' + (p * 6) + 'vw)';
         heroSub.style.opacity = String(Math.max(0, 1 - p * 1.6));
+        if (portrait) portrait.style.transform = 'translateY(' + (-p * 80) + 'px)';   // portrait lifts a touch slower
       }, { target: hero, offset: ['start start', 'end start'] });
 
       /* 3 — Section titles: words rise out of a mask */
